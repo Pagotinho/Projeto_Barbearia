@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@layer base {
+  :root { font-family: "Trebuchet MS", Arial, sans-serif; color: #18382e; background: #f6f4ec; font-synthesis: none; }
+  button { @apply cursor-pointer; }
+  button:disabled { @apply cursor-default opacity-55; }
+  button:focus-visible, input:focus-visible, select:focus-visible { @apply outline-[3px] outline-offset-[3px] outline-[#b77740]; }
+  [role="status"]:empty { @apply hidden; }
+}

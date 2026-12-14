@@ -13,7 +13,7 @@ Instale o Node.js 22.12 ou superior, o servidor PostgreSQL e o pgAdmin 4. Durant
 
 ## 2. Abrir o projeto no Windows
 
-Extraia o ZIP e abra no VS Code a pasta **navalha**, onde está o package.json. No terminal PowerShell, execute:
+Extraia o ZIP e abra no VS Code a pasta **Navalha_Feature_Based**, onde está o package.json. No terminal PowerShell, execute:
 
 ~~~powershell
 Copy-Item .env.example .env
@@ -22,7 +22,7 @@ Copy-Item .env.example .env
 Abra o arquivo **.env** e substitua o valor de **PGPASSWORD** pela senha do usuário postgres. Se o servidor usar outra porta ou outro usuário, ajuste PGPORT e PGUSER. Salve o arquivo. Em seguida:
 
 ~~~powershell
-npm ci
+npm install
 npm run dev
 ~~~
 
@@ -52,3 +52,12 @@ ORDER BY a.inicio DESC;
 - **.env.example** – configuração de exemplo da conexão.
 
 Para testar a versão compilada, encerre o modo de desenvolvimento com Ctrl+C, execute `npm run build` e depois `npm start`. Abra **http://localhost:3001**. A API serve os arquivos compilados do frontend nessa porta.
+
+## Arquitetura Feature-Based e Tailwind CSS
+
+- `app`: composição da aplicação.
+- `features/auth`: interface, hooks, serviços e tipos de autenticação.
+- `features/agenda`: interface, hook, serviço, tipos e formatação de reservas.
+- `shared`: marca, cliente HTTP e CSS global com Tailwind v4.
+
+Fluxo: componente → hook → serviço da feature → cliente HTTP → Express → PostgreSQL. O backend e o schema originais foram preservados.
