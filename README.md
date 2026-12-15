@@ -2,6 +2,25 @@
 
 Projeto de barbearia inspirado no PetCare. A interface em React e TypeScript usa uma API Express em TypeScript para cadastrar clientes, autenticar sessões e gravar agendamentos no PostgreSQL. O pgAdmin 4 permite criar, consultar e administrar o banco.
 
+## Rodar a API com Docker Compose
+
+Com o Docker Desktop em execução, abra o terminal na raiz do projeto. Se ainda não tiver um `.env`, copie o `.env.example` para `.env` e escolha uma senha em `PGPASSWORD` antes da primeira inicialização.
+
+```sh
+docker compose up -d --build --wait
+docker compose logs -f backend
+```
+
+A API fica em `http://127.0.0.1:3001` por padrão. A variável `PORT` altera a porta local. Sem sessão, `GET /api/eu` deve retornar HTTP 401.
+
+O Compose usa um PostgreSQL próprio em `db:5432`, independente de `PGHOST` e `PGPORT` locais. O banco começa sem os dados do PostgreSQL do computador. O script `database/schema.sql` roda apenas quando o volume está vazio. Alterar a senha no arquivo depois disso não altera a senha no banco.
+
+Para usar o frontend, instale as dependências com `npm ci` e execute `npx vite --config frontend/vite.config.ts`. Evite `npm run dev` com o Compose ativo, pois ele também inicia a API na mesma porta.
+
+Após editar o backend, repita o comando de inicialização com `--build`. Para parar mantendo os dados, use `docker compose down`.
+
+As etapas a seguir descrevem a instalação local sem Docker.
+
 ## 1. Preparar o banco pelo pgAdmin
 
 Instale o Node.js 22.12 ou superior, o servidor PostgreSQL e o pgAdmin 4. Durante a instalação do PostgreSQL, guarde a senha do usuário postgres.

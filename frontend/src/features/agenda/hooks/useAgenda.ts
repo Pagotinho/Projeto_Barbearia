@@ -86,5 +86,16 @@ export function useAgenda() {
     e.preventDefault();
     void alterar();
   }
- return { catalogo, servico, setServico, barbeiro, setBarbeiro, data, setData, horarios, hora, setHora, reservas, aviso, erro, setErro, ocupado, atualizar, alterar, selecionado, enviar };
+ function recarregar() {
+    setErro("");
+    atualizar((v) => v + 1);
+  }
+
+  return {
+    formulario: {
+      catalogo, servico, setServico, barbeiro, setBarbeiro, data, setData,
+      horarios, hora, setHora, ocupado, selecionado, enviar,
+    },
+    reservas, aviso, erro, ocupado, recarregar, cancelar: alterar,
+  };
 }
