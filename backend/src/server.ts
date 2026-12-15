@@ -218,6 +218,6 @@ const onError: express.ErrorRequestHandler = (err, _req, res, _next) => {
   });
 };
 app.use(onError);
-app.listen(Number(process.env.PORT || 3001), "127.0.0.1", () =>
+app.listen(Number(process.env.PORT || 3001), process.env.API_HOST || "127.0.0.1", () =>
   console.log("API Navalha pronta."),
 );
